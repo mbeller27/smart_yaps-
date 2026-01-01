@@ -1,0 +1,55 @@
+erDiagram
+    USER {
+        string id PK "PocketBase ID"
+        string email UK "Email unik"
+        string username UK "Username unik"
+        string name "Nama display"
+        string password "Password hashed"
+        boolean emailVisibility "Visibility email"
+        datetime created "Waktu pembuatan"
+        datetime updated "Waktu update"
+    }
+    
+    SESSION {
+        int id PK "Auto-increment ID"
+        string mode "mode1 atau mode2"
+        string user_id FK "Relasi ke USER"
+        string title "Judul sesi"
+        string audio_path "Path file audio"
+        text transcript "Hasil transkripsi"
+        text feedback "Feedback dari LLM"
+        json stats "Statistik JSON"
+        float duration_seconds "Durasi rekaman"
+        float overall_score "Skor 0-100"
+        float body_language_score "Skor visual"
+        datetime created_at "Timestamp"
+    }
+    
+    NOTIFICATION {
+        int id PK "Auto-increment ID"
+        string user_id FK "Relasi ke USER"
+        string type "success error warning info"
+        string title "Judul notifikasi"
+        text message "Isi pesan"
+        string icon "Emoji icon"
+        boolean is_read "Status dibaca"
+        datetime created_at "Timestamp"
+        json meta_data "Metadata tambahan"
+    }
+    
+    LLM_CACHE {
+        string cache_key PK "MD5 hash prompt"
+        text response "Cached response"
+        int expire "TTL 86400 detik"
+    }
+    
+    TOKEN_CACHE {
+        string token_key PK "token jwt_token"
+        json user_data "user_id username email"
+        int ttl "60 detik TTL"
+    }
+    
+    USER ||--o{ SESSION : "memiliki"
+    USER ||--o{ NOTIFICATION : "menerima"
+    SESSION ||--o| LLM_CACHE : "cached feedback"
+    USER ||--o| TOKEN_CACHE : "session cache"

@@ -1,0 +1,22 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+asyncpg
+databases
+python-multipart
+httpx
+openai-whisper
+soundfile
+python-jose[cryptography]
+passlib[bcrypt]
+# Install torch with CUDA 11.8 support for RTX 3050
+torch --index-url https://download.pytorch.org/whl/cu118
+torchaudio --index-url https://download.pytorch.org/whl/cu118
+torchvision --index-url https://download.pytorch.org/whl/cu118
+noisereduce
+pyloudnorm
+tiktoken
+diskcache
+redis
+slowapi

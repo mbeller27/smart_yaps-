@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph External["External Entities"]
+        User([User Speaker])
+        WhisperAI([OpenAI Whisper Speech-to-Text])
+        OllamaLLM([Ollama Mistral 7B LLM])
+    end
+    
+    subgraph System["Smart YAPS System"]
+        direction TB
+        SYS[("Smart YAPS AI Public Speaking Coach System")]
+    end
+    
+    User -->|"D1: Audio Recording\nD2: Video Recording\nD3: Login Credentials\nD4: Profile Updates"| SYS
+    
+    SYS -->|"D5: Analysis Feedback\nD6: Transcript Text\nD7: Performance Scores\nD8: Session History\nD9: Notifications"| User
+    
+    SYS <-->|"D10: Audio Bytes\nD11: Transcription Result"| WhisperAI
+    
+    SYS <-->|"D12: Analysis Prompt\nD13: AI Feedback Text"| OllamaLLM

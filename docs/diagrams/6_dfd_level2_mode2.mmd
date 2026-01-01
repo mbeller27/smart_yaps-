@@ -1,0 +1,70 @@
+flowchart TB
+    subgraph External["External"]
+        User([User])
+        Whisper([Whisper])
+        LLM([Ollama])
+    end
+    
+    subgraph DataStores["Data Stores"]
+        D1[(D1: PostgreSQL)]
+        D4[(D4: DiskCache)]
+        D5[(D5: uploads)]
+    end
+    
+    subgraph Mode2Process["Process 3.0: Mode 2 Holistic Analysis"]
+        P3_1["3.1 Validate Stats JSON"]
+        P3_2["3.2 Save Video File"]
+        P3_3["3.3 Extract Audio ffmpeg"]
+        P3_4["3.4 Transcribe Audio"]
+        P3_5["3.5 Count Filler Words"]
+        P3_6["3.6 Fetch Previous Session"]
+        P3_7["3.7 Format Body Stats"]
+        P3_8["3.8 Generate Holistic Feedback"]
+        P3_9["3.9 Calculate Content Score"]
+        P3_10["3.10 Calculate Visual Score"]
+        P3_11["3.11 Calculate Overall Score"]
+        P3_12["3.12 Save Session"]
+        P3_13["3.13 Create Notification"]
+        P3_14["3.14 Cleanup Files"]
+    end
+    
+    User -->|"Video Stats JSON"| P3_1
+    P3_1 -->|"Validated BodyStats"| P3_7
+    P3_1 -->|"Video File"| P3_2
+    
+    P3_2 -->|"Write Video"| D5
+    P3_2 -->|"Video Path"| P3_3
+    
+    P3_3 -->|"Audio Path"| P3_4
+    P3_3 -->|"Write Audio"| D5
+    
+    P3_4 <-->|"Transcribe"| Whisper
+    P3_4 -->|"Transcript"| P3_5
+    P3_4 -->|"Duration"| P3_12
+    
+    P3_5 -->|"Filler Count"| P3_8
+    P3_5 -->|"Filler Count"| P3_9
+    
+    P3_6 <-->|"Query Previous"| D1
+    P3_6 -->|"Prev Stats"| P3_8
+    
+    P3_7 -->|"Formatted Body Summary"| P3_8
+    
+    P3_8 <-->|"Check Cache"| D4
+    P3_8 <-->|"Call LLM"| LLM
+    P3_8 -->|"AI Feedback"| P3_12
+    
+    P3_9 -->|"Content Score"| P3_11
+    P3_1 -->|"Eye Contact Gesture Posture"| P3_10
+    P3_10 -->|"Visual Score"| P3_11
+    
+    P3_11 -->|"Overall Score 40pct content 60pct visual"| P3_12
+    
+    P3_12 -->|"Insert Session"| D1
+    P3_12 -->|"Session ID"| P3_13
+    
+    P3_13 -->|"Insert Notification"| D1
+    
+    P3_14 -->|"Delete Temp Files"| D5
+    
+    P3_12 -->|"Mode2AnalysisResponse"| User

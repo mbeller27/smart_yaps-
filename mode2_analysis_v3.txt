@@ -1,0 +1,4 @@
+﻿Analyzing mode_2_page.dart...                                   
+
+warning - The value of the field '_isProcessing' isn't used - lib\presentation\pages\mode_2_page.dart:115:8 - unused_field
+

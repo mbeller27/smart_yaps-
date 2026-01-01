@@ -1,0 +1,66 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e1f5fe', 'primaryTextColor': '#01579b', 'primaryBorderColor': '#0277bd', 'lineColor': '#0288d1', 'secondaryColor': '#fff3e0', 'tertiaryColor': '#fff'}}}%%
+
+flowchart TD
+    subgraph MASALAH["🔴 IDENTIFIKASI MASALAH"]
+        A1[Mahasiswa kesulitan melatih public speaking secara mandiri]
+        A2[Kurangnya umpan balik yang objektif dan terukur]
+        A3[Tidak ada platform latihan yang memanfaatkan AI lokal]
+    end
+
+    subgraph KAJIAN["📚 KAJIAN TEORI"]
+        B1[Public Speaking]
+        B2[Artificial Intelligence]
+        B3[Big Data 3V]
+        B4[LLM - Mistral 7B]
+        B5[ASR - Whisper]
+        B6[Sistem Umpan Balik]
+    end
+
+    subgraph METODE["⚙️ METODOLOGI"]
+        C1[Research & Development]
+        C2[Model Prototyping]
+        C3[Teknik Pengumpulan Data]
+    end
+
+    subgraph PERANCANGAN["🎨 PERANCANGAN SISTEM"]
+        D1[Arsitektur Microservices Docker]
+        D2[Frontend - Flutter Mobile App]
+        D3[Backend - FastAPI + PostgreSQL]
+        D4[AI Layer - Whisper + Ollama]
+    end
+
+    subgraph IMPLEMENTASI["🔧 IMPLEMENTASI"]
+        E1[Mode 1: Analisis Audio]
+        E2[Mode 2: Analisis Video]
+        E3[Session History & Progress Tracking]
+        E4[Sistem Notifikasi]
+    end
+
+    subgraph PENGUJIAN["🧪 PENGUJIAN"]
+        F1[Black Box Testing]
+        F2[Pengujian Performa - Akurasi]
+        F3[Pengujian Performa - Kecepatan]
+        F4[User Acceptance Testing]
+    end
+
+    subgraph HASIL["✅ HASIL"]
+        G1[Aplikasi Smart Speech Android]
+        G2[Transkripsi Akurasi > 90%]
+        G3[Feedback AI dalam < 60 detik]
+        G4[100% Lokal - Privasi Terjamin]
+    end
+
+    MASALAH -->|Latar Belakang| KAJIAN
+    KAJIAN -->|Landasan Teori| METODE
+    METODE -->|Pendekatan R&D| PERANCANGAN
+    PERANCANGAN -->|Desain Sistem| IMPLEMENTASI
+    IMPLEMENTASI -->|Produk Prototype| PENGUJIAN
+    PENGUJIAN -->|Validasi & Evaluasi| HASIL
+
+    %% Anotasi Alur
+    linkStyle 0 stroke:#1565c0,stroke-width:3px
+    linkStyle 1 stroke:#1565c0,stroke-width:3px
+    linkStyle 2 stroke:#1565c0,stroke-width:3px
+    linkStyle 3 stroke:#1565c0,stroke-width:3px
+    linkStyle 4 stroke:#1565c0,stroke-width:3px
+    linkStyle 5 stroke:#2e7d32,stroke-width:3px

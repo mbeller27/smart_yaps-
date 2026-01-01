@@ -1,0 +1,110 @@
+flowchart TD
+    A([App Start]) --> B[Load Connection Settings]
+    B --> C[Initialize NotificationService]
+    C --> D[Check SharedPreferences]
+    D --> E{auth_token exists?}
+    
+    E -->|Tidak| F[Login Page]
+    E -->|Ya| G[Home Page Dashboard]
+    
+    subgraph Auth["Authentication Flow"]
+        F --> H{User Action}
+        H -->|Login| I[Input Email Password]
+        I --> J[POST /api/auth/login]
+        J --> K{Response 200?}
+        K -->|Ya| L[Save Token ke SharedPreferences]
+        L --> M[Save user_id]
+        M --> G
+        K -->|Tidak| N[Show Error Toast]
+        N --> F
+        
+        H -->|Register| O[Input Email Password Name]
+        O --> P[POST /api/auth/register]
+        P --> Q{Response 200?}
+        Q -->|Ya| R[Show Success Message]
+        R --> F
+        Q -->|Tidak| S[Show Error Message]
+        S --> F
+    end
+    
+    subgraph Dashboard["Dashboard"]
+        G --> T[Fetch Dashboard Stats]
+        T --> U[GET /api/history/stats]
+        U --> V[Display total_sessions avg_scores]
+        V --> W{User selects feature}
+    end
+    
+    subgraph Mode1["Mode 1 Audio Analysis"]
+        W -->|Mode 1| X[Mode 1 Page]
+        X --> Y[Start Recording]
+        Y --> Z[Stop Recording]
+        Z --> AA[Upload Audio File]
+        AA --> AB[POST /api/mode1/analyze]
+        AB --> AC[Whisper Transcription]
+        AC --> AD[Count Filler Words]
+        AD --> AE[Fetch Previous Session Parallel]
+        AE --> AF[LLM Analyze with Context]
+        AF --> AG[Calculate Score]
+        AG --> AH[Save to PostgreSQL]
+        AH --> AI[Create Notification]
+        AI --> AJ[Return AnalysisResult]
+        AJ --> AK[Display Feedback UI]
+        AK --> G
+    end
+    
+    subgraph Mode2["Mode 2 Video Analysis"]
+        W -->|Mode 2| AL[Mode 2 Page]
+        AL --> AM[Record Video with Camera]
+        AM --> AN[Calculate VectorStats]
+        AN --> AO[Upload Video Stats JSON]
+        AO --> AP[POST /api/mode2/analyze]
+        AP --> AQ[Extract Audio from Video]
+        AQ --> AR[Whisper Transcription]
+        AR --> AS[Count Filler Words]
+        AS --> AT[Fetch Previous Session Parallel]
+        AT --> AU[LLM Holistic Analysis]
+        AU --> AV[Calculate Content Score]
+        AV --> AW[Calculate Visual Score]
+        AW --> AX[Calculate Overall Score]
+        AX --> AY[Save to PostgreSQL]
+        AY --> AZ[Create Notification]
+        AZ --> BA[Return Mode2AnalysisResponse]
+        BA --> BB[Display Holistic Feedback]
+        BB --> G
+    end
+    
+    subgraph History["History Management"]
+        W -->|History| BC[History Page]
+        BC --> BD[GET /api/history/list]
+        BD --> BE[Display Session Cards]
+        BE --> BF{User Action}
+        BF -->|View Detail| BG[GET /api/history/id]
+        BG --> BH[Show Full Transcript Feedback]
+        BH --> BC
+        BF -->|Delete| BI[DELETE /api/history/id]
+        BI --> BD
+    end
+    
+    subgraph Notifications["Notifications"]
+        W -->|Notifications| BJ[Notifications Page]
+        BJ --> BK[GET /api/notifications]
+        BK --> BL[Display Notification List]
+        BL --> BM{User Action}
+        BM -->|Mark Read| BN[POST notifications/id/read]
+        BN --> BK
+        BM -->|Mark All Read| BO[POST notifications/read-all]
+        BO --> BK
+        BM -->|Delete| BP[DELETE notifications/id]
+        BP --> BK
+    end
+    
+    subgraph Settings["Settings"]
+        W -->|Settings| BQ[Settings Page]
+        BQ --> BR{Action}
+        BR -->|Update Profile| BS[PUT /api/auth/profile]
+        BR -->|Change Password| BT[PUT /api/auth/password]
+        BR -->|Toggle Theme| BU[Save to SharedPreferences]
+        BR -->|Clear Cache| BV[Clear SharedPreferences]
+        BR -->|Logout| BW[Remove auth_token]
+        BW --> F
+    end

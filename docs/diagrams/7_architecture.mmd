@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph Client["Client Layer"]
+        Flutter[Flutter Mobile App]
+    end
+    
+    subgraph Docker["Docker Containers"]
+        subgraph Backend["Backend Container"]
+            FastAPI[FastAPI Server Port 8000]
+            WhisperModel[Whisper Model GPU Accelerated]
+        end
+        
+        subgraph Data["Data Layer"]
+            PostgreSQL[(PostgreSQL 15 Port 5432)]
+            Redis[(Redis Port 6379)]
+        end
+        
+        subgraph Auth["Auth Layer"]
+            PocketBase[PocketBase Port 8090]
+        end
+        
+        subgraph AI["AI Layer"]
+            Ollama[Ollama Mistral 7B Port 11434 GPU NVIDIA]
+        end
+    end
+    
+    Flutter <-->|"HTTPS HTTP"| FastAPI
+    FastAPI <--> PostgreSQL
+    FastAPI <--> Redis
+    FastAPI <--> PocketBase
+    FastAPI <--> Ollama
+    FastAPI -.-> WhisperModel

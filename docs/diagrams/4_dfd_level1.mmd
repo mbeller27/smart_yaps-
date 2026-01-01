@@ -1,0 +1,61 @@
+flowchart TB
+    subgraph External["External Entities"]
+        User([User])
+        Whisper([Whisper AI])
+        LLM([Ollama LLM])
+    end
+    
+    subgraph DataStores["Data Stores"]
+        D1[(D1: PostgreSQL sessions notifications)]
+        D2[(D2: PocketBase users)]
+        D3[(D3: Redis token_cache)]
+        D4[(D4: DiskCache llm_cache)]
+        D5[(D5: File System uploads)]
+    end
+    
+    subgraph Processes["Processes"]
+        P1["1.0 Authentication Management"]
+        P2["2.0 Audio Video Processing"]
+        P3["3.0 Speech Transcription"]
+        P4["4.0 Content Analysis"]
+        P5["5.0 AI Feedback Generation"]
+        P6["6.0 Session Management"]
+        P7["7.0 Notification Management"]
+        P8["8.0 Dashboard Statistics"]
+    end
+    
+    User -->|"Credentials"| P1
+    P1 -->|"Auth Token"| User
+    P1 <-->|"Validate Create User"| D2
+    P1 <-->|"Cache Token"| D3
+    
+    User -->|"Audio Video File"| P2
+    P2 -->|"Save File"| D5
+    P2 -->|"File Path"| P3
+    
+    P3 <-->|"Transcribe Audio"| Whisper
+    P3 -->|"Transcript Duration"| P4
+    
+    P4 -->|"Filler Count"| P5
+    P4 -->|"Content Stats"| P6
+    
+    P5 <-->|"Check Cache"| D4
+    P5 <-->|"Generate Feedback"| LLM
+    P5 -->|"AI Feedback"| P6
+    
+    P6 -->|"Save Session"| D1
+    P6 -->|"Session Created"| P7
+    P6 -->|"Analysis Result"| User
+    
+    P7 -->|"Create Notification"| D1
+    P7 -->|"Push to User"| User
+    
+    User -->|"Request History"| P6
+    P6 <-->|"Fetch Sessions"| D1
+    
+    User -->|"Request Stats"| P8
+    P8 <-->|"Aggregate Data"| D1
+    P8 -->|"Dashboard Stats"| User
+    
+    User -->|"View Notifications"| P7
+    P7 <-->|"Get Update Notifications"| D1
