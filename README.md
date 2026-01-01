@@ -247,14 +247,31 @@ Thanks to these wonderful people who have contributed to SmartYaps:
   <tr>
     <td align="center">
       <a href="https://github.com/yourusername">
-        <img src="https://github.com/yourusername.png" width="100px;" alt="Your Name"/>
+        <img src="https://github.com/yourusername.png" width="100px;" alt="Lead Developer"/>
         <br />
-        <sub><b>Your Name</b></sub>
+        <sub><b>Lead Developer</b></sub>
       </a>
       <br />
-      💻 🎨 📖 🤔
+      💻 🎨 📖 🤔 🚇
     </td>
-    <!-- Add more contributors here -->
+    <td align="center">
+      <a href="https://github.com/rosyad8863">
+        <img src="https://github.com/rosyad8863.png" width="100px;" alt="Rosyad"/>
+        <br />
+        <sub><b>Rosyad</b></sub>
+      </a>
+      <br />
+      💻 📖 🤔
+    </td>
+    <td align="center">
+      <a href="https://github.com/mbeller27">
+        <img src="https://github.com/mbeller27.png" width="100px;" alt="M. Beller"/>
+        <br />
+        <sub><b>M. Beller</b></sub>
+      </a>
+      <br />
+      💻 📖 🐛
+    </td>
   </tr>
 </table>
 <!-- ALL-CONTRIBUTORS-LIST:END -->
