@@ -82,3 +82,22 @@ uploads/
 # Logs
 *.log
 logs/
+
+# Archive and temporary files (organized cleanup)
+.archive/
+
+# Large binaries (download separately if needed)
+ngrok.exe
+tools/*.exe
+
+# Future temporary files
+Klik
+utama.txt
+temp_*.txt
+*_log*.txt
+emulators.txt
+build_log_*.txt
+mode*_analysis*.txt
+analysis*.txt
+analysis*.log
+tunnel.json
