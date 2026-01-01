@@ -215,7 +215,7 @@ refactor: Extract LLM logic into service class
 ## 🙏 Recognition
 
 Contributors will be:
-- Listed in CONTRIBUTORS.md
+- Listed in README.md Contributors section
 - Mentioned in release notes
 - Appreciated by the community!
 

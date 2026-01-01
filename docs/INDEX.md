@@ -9,7 +9,6 @@ Indeks lengkap dokumentasi proyek SmartYaps yang sudah terorganisir.
 - **[../README.md](../README.md)** - Project overview, features, setup
 - **[../LICENSE](../LICENSE)** - MIT License  
 - **[../CONTRIBUTING.md](../CONTRIBUTING.md)** - Contribution guidelines
-- **[../CONTRIBUTORS.md](../CONTRIBUTORS.md)** - Contributors list
 
 ---
 
