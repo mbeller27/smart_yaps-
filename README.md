@@ -238,6 +238,41 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guid
 4. Push to branch: `git push origin feature/AmazingFeature`
 5. Open Pull Request
 
+## 👥 Contributors
+
+Thanks to these wonderful people who have contributed to SmartYaps:
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/yourusername">
+        <img src="https://github.com/yourusername.png" width="100px;" alt="Your Name"/>
+        <br />
+        <sub><b>Your Name</b></sub>
+      </a>
+      <br />
+      💻 🎨 📖 🤔
+    </td>
+    <!-- Add more contributors here -->
+  </tr>
+</table>
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+**Legend:**
+- 💻 Code
+- 🎨 Design
+- 📖 Documentation
+- 🤔 Ideas & Planning
+- 🐛 Bug Reports
+- 🌍 Translation
+
+### How to Contribute
+
+Interested in contributing? See our [Contributing Guide](CONTRIBUTING.md) or check out the [good first issues](https://github.com/yourusername/smart_yaps/labels/good%20first%20issue)!
+
+---
+
 ## 📜 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
